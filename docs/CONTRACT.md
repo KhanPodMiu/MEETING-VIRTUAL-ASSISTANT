@@ -19,7 +19,7 @@ By confirming below, all members agree to abide by the rules, communication stan
 | Nguyễn Cao An Bình | 25127183 | Member | — | Agreed ✅ |
 | Đoàn Khánh Hưng | 25127195 | Member | — | Agreed ✅ |
 | Bùi Đăng Khôi | 25127203 | Member | — | Agreed ✅ |
-| Ngô Phước Toàn | 25127522 | Member | — | Agreed ✅ |
+| Ngô Phước Toàn | 25127522 | Vice-Leader | — | Agreed ✅ |
 
 ---
 
