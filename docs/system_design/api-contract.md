@@ -1,7 +1,8 @@
-# API CONTRACT — Meeting Virtual Assistant
+# API CONTRACT
 
-> **Version:** 0.6.0 (draft) · **Owner:** Võ Lê Nam Khánh Ann (backend + frontend) · **Last updated:** 2026-11-28
-> **Purpose:** The single source of truth for how `frontend/` talks to `src/server/`. If the code and this file disagree, fix one of them in the same pull request.
+> **Version:** 0.6.0
+
+> **Purpose:** The source of truth (SoT) for how FE communicate with BE.
 
 **Why this file exists.** The frontend and backend only meet at this interface. If both sides follow it, the UI can be built against fake data (mock mode) while the real pipeline (speech-to-text → LLM → state machine) is still being written.
 
@@ -646,23 +647,7 @@ When the backend closes one of these gaps, delete its row here.
 
 ---
 
-## 9. Changing this contract
-
-1. Edit this file in the **same pull request** as the code. (Docs-only changes may go to `main` directly, per `CODEBASE_CONVENTION.md`.)
-2. Raise the version number at the top: **patch** for wording, **minor** for new optional fields or endpoints, **major** for anything that breaks the frontend. Add a line to the changelog.
-3. Get the backend owner's agreement.
-4. Never rename or remove a field without a major version. Add new fields as optional first.
-5. If the frontend needs something that is not here, ask for it here first. Do not invent fields, events or endpoints in the UI code.
-
-## 10. Open questions (decide in the next team meeting)
-
-- [ ] Database for saved data: SQLite (simplest) or JSON files?
-- [ ] Should `speaker` stay `null`, or do we try speaker detection later?
-- [ ] Do we need login? (MVP: no. It runs on localhost only.)
-- [ ] Which language should the minutes use when a meeting mixes `vi` and `en`?
-- [ ] How does `agenda/generate` report which document and heading an item came from? (Today `source: "document"` carries no file name.)
-
-## 11. Changelog
+## 9. Changelog
 
 | Version | Date | Change |
 |---|---|---|

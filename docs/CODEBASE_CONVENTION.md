@@ -4,12 +4,12 @@
 ## Team's Member:
 | Full Name | Student ID | Role | 
 |-----------|------------|------|
-| Nguyễn Thành Tài | 25127134 | Vice-Leader | 
-| Nguyễn Cao An Bình | 25127183 | Leader | 
+| Nguyễn Thành Tài | 25127134 | Memeber | 
+| Nguyễn Cao An Bình | 25127183 | Member | 
 | Đoàn Khánh Hưng | 25127195 | Member | 
 | Bùi Đăng Khôi | 25127203 | Member | 
-| Võ Lê Nam Khánh Ann | 25127274 | Member | 
-| Ngô Phước Toàn | 25127522 | Member | 
+| Võ Lê Nam Khánh Ann | 25127274 | Leader | 
+| Ngô Phước Toàn | 25127522 | Vice-Leader | 
 
 ## Project Architecture & Directory Structure
 > [!NOTE]
