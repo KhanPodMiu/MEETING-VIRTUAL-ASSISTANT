@@ -4,7 +4,7 @@
 
 **Domain:** D — Meeting Intelligence Assistant
 
-An end-to-end virtual assistant that supports meeting leaders across three stages: **Pre-Meeting** (document ingestion & agenda generation), **During-Meeting** (live recording, transcription, agenda tracking & Q&A), and **Post-Meeting** (structured minutes, action-item extraction, conflict resolution & workspace archiving).
+An end-to-end virtual assistant that supports meeting leaders on document-managing responsibility across three stages: **Pre-Meeting** (document ingestion & agenda generation), **During-Meeting** (live recording, transcription, agenda tracking & Q&A), and **Post-Meeting** (structured minutes, action-item extraction, conflict resolution & workspace archiving).
 
 ---
 
