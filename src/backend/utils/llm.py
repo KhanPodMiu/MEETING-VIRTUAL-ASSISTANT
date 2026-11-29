@@ -17,6 +17,14 @@ PRIMARY_MODEL = "openai/gpt-oss-20b"
 FALLBACK_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 REQUEST_TIMEOUT = (3, 20)
 RETRY_DELAY_SECONDS = 0.5
+# The fallback model reasons before it answers, and its reasoning counts against max_tokens:
+# with the caller's budget alone, long minutes stopped at the limit ("Response reached the
+# token limit"). The fallback gets this many times the budget.
+FALLBACK_TOKEN_FACTOR = 4
+# On HTTP 429 the second primary attempt waits for the provider's Retry-After (at most this
+# long) instead of RETRY_DELAY_SECONDS: a short rate-limit pause should not send the request
+# to the weaker fallback model.
+MAX_RATE_LIMIT_WAIT_SECONDS = 20
 
 PROVIDER_SETTINGS = {
     "groq": (
@@ -33,10 +41,21 @@ PROVIDER_SETTINGS = {
 class LLMCallError(RuntimeError):
     """Report a service failure or an unusable model response."""
 
-    def __init__(self, status: int, code: str, message: str) -> None:
+    def __init__(
+        self, status: int, code: str, message: str, retry_after: float | None = None
+    ) -> None:
         super().__init__(message)
         self.status = status
         self.code = code
+        self.retry_after = retry_after
+
+
+def _retry_after(response) -> float | None:
+    """Seconds from the Retry-After header of a 429 response, or None."""
+    try:
+        return max(0.0, float(response.headers.get("retry-after")))
+    except (AttributeError, TypeError, ValueError):
+        return None
 
 
 def _request_text(
@@ -62,7 +81,7 @@ def _request_text(
         payload["max_completion_tokens"] = max_tokens
         payload["reasoning_effort"] = "low"
     else:
-        payload["max_tokens"] = max_tokens
+        payload["max_tokens"] = max_tokens * FALLBACK_TOKEN_FACTOR
 
     if schema is not None:
         payload["response_format"] = {
@@ -91,7 +110,10 @@ def _request_text(
 
     if not response.ok:
         raise LLMCallError(
-            503, "LLM_UNAVAILABLE", f"Provider returned HTTP {response.status_code}."
+            503,
+            "LLM_UNAVAILABLE",
+            f"Provider returned HTTP {response.status_code}.",
+            _retry_after(response) if response.status_code == 429 else None,
         )
 
     try:
@@ -165,6 +187,9 @@ def call_llm(
         LOGGER.warning("%s", message)
 
         if attempt_number == 1:
-            sleep(RETRY_DELAY_SECONDS)
+            wait = RETRY_DELAY_SECONDS
+            if getattr(failure, "retry_after", None):
+                wait = min(max(wait, failure.retry_after), MAX_RATE_LIMIT_WAIT_SECONDS)
+            sleep(wait)
 
     raise LLMCallError(failure.status, failure.code, " | ".join(failures))

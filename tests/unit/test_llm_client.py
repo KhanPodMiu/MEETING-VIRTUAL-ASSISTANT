@@ -65,9 +65,26 @@ def test_fallback_uses_its_own_model_key_and_schema(transport):
     assert fallback.args[0] == llm.PROVIDER_SETTINGS["openrouter"][0]
     assert fallback.kwargs["headers"]["Authorization"] == "Bearer unit-fallback"
     assert fallback.kwargs["json"]["model"] == llm.FALLBACK_MODEL
-    assert fallback.kwargs["json"]["max_tokens"] == 321
+    assert fallback.kwargs["json"]["max_tokens"] == 321 * llm.FALLBACK_TOKEN_FACTOR
     assert fallback.kwargs["json"]["provider"] == {"require_parameters": True}
     assert fallback.kwargs["json"]["response_format"]["json_schema"]["schema"] == SCHEMA
+
+
+def test_rate_limit_waits_for_retry_after_before_the_second_primary_attempt(transport):
+    limited = reply(status=429)
+    limited.headers = {"retry-after": "7"}
+    transport.side_effect = [limited, reply()]
+    assert llm.call_llm("Extract tasks") == '{"items": []}'
+    llm.sleep.assert_called_once_with(7.0)
+    assert transport.call_count == 2
+
+
+def test_rate_limit_wait_is_capped(transport):
+    limited = reply(status=429)
+    limited.headers = {"retry-after": "3600"}
+    transport.side_effect = [limited, reply()]
+    llm.call_llm("Extract tasks")
+    llm.sleep.assert_called_once_with(llm.MAX_RATE_LIMIT_WAIT_SECONDS)
 
 
 @pytest.mark.parametrize("status", [401, 429, 500, 503])
