@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: meeting-virtual-assistant:local
-    container_name: mia-app
+    image: documeet:local
+    container_name: documeet-app
     ports:
       - "${APP_PORT:-8000}:8000"
     env_file:
@@ -12,8 +12,10 @@ services:
     environment:
       MIA_DATA_DIR: /app/data
       SQLALCHEMY_ECHO: "${SQLALCHEMY_ECHO:-false}"
+      PULSE_SERVER: unix:/mnt/wslg/PulseServer
     volumes:
       - meeting_data:/app/data
+      - /mnt/wslg:/mnt/wslg
     restart: unless-stopped
 
 volumes:

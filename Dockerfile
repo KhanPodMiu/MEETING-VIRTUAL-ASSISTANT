@@ -28,8 +28,11 @@ RUN pip install --no-cache-dir --upgrade pip \
 # Stage 3: Lightweight Runtime
 FROM python:3.13-slim AS runtime
 
-RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
-    && apt-get install -y --no-install-recommends libportaudio2 \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+    libportaudio2 libasound2-plugins pulseaudio-utils \
+    && printf '%s\n' 'pcm.!default { type pulse }' 'ctl.!default { type pulse }' \
+    > /etc/asound.conf \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

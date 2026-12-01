@@ -5,6 +5,8 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     libportaudio2 \
     pulseaudio \
     pulseaudio-utils \
+    libasound2-plugins \
+    && printf '%s\n' 'pcm.!default { type pulse }' 'ctl.!default { type pulse }' > /etc/asound.conf \
     && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONUTF8=1 \
