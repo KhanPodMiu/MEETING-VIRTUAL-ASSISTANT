@@ -12,10 +12,11 @@ services:
     environment:
       MIA_DATA_DIR: /app/data
       SQLALCHEMY_ECHO: "${SQLALCHEMY_ECHO:-false}"
-      PULSE_SERVER: unix:/mnt/wslg/PulseServer
+      # Defaults to the WSLg socket (Windows); macOS/Linux override these in .env, see README.
+      PULSE_SERVER: "${PULSE_SERVER:-unix:/mnt/wslg/PulseServer}"
     volumes:
       - meeting_data:/app/data
-      - /mnt/wslg:/mnt/wslg
+      - ${PULSE_DIR:-/mnt/wslg}:/mnt/wslg
     restart: unless-stopped
 
 volumes:

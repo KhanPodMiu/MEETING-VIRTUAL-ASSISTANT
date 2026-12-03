@@ -191,4 +191,19 @@ cd src/frontend && npm install && npm run dev
 ```bash
 cd src/desktop && npm install && npm start
 ```
+
+### 4. Run with Docker
+```bash
+docker compose up --build    # http://127.0.0.1:8000
+```
+The container records through PulseAudio, so it needs a PulseAudio server from the host:
+
+| Host | Setup | `.env` |
+|---|---|---|
+| Windows (Docker Desktop + WSL2) | Nothing, WSLg provides it | leave `PULSE_SERVER`, `PULSE_DIR` empty |
+| macOS (Docker Desktop) | `brew install pulseaudio`, then `pulseaudio --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1;172.16.0.0/12;192.168.0.0/16 auth-anonymous=1" --exit-idle-time=-1 --daemon`, and allow Microphone for your terminal in System Settings → Privacy & Security | `PULSE_SERVER=tcp:host.docker.internal:4713`<br>`PULSE_DIR=/tmp/documeet-pulse` |
+| Linux (Docker Engine) | PulseAudio or PipeWire-pulse running for your user | `PULSE_SERVER=unix:/mnt/wslg/native`<br>`PULSE_DIR=/run/user/1000/pulse` (your UID) |
+
+Check: `docker exec documeet-app python -c "import sounddevice as sd; print(sd.query_devices())"` must list an input device. Without one, recording fails with `Error querying device -1`.
+
 ---
