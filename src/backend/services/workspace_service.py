@@ -5,7 +5,7 @@ import uuid
 from ..core.clock import now
 from ..core.errors import NotFoundError
 from ..domain.workspace import Workspace
-from ..infra.db.repositories import WorkspaceRepository
+from ..infra.storage.repositories import WorkspaceRepository
 from .session_registry import SessionRegistry
 
 
@@ -40,7 +40,7 @@ class WorkspaceService:
     def delete(self, workspace_id: str) -> list[Workspace]:
         if not self._workspaces.delete(workspace_id):
             raise _not_found(workspace_id)
-        # The database cleared the rows; the meetings already in memory follow.
+        # The files are updated; the meetings already in memory follow.
         for session in self._registry.all():
             with session:
                 if session.meeting.workspace_id == workspace_id:

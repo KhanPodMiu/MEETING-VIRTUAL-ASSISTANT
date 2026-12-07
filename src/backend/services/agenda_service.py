@@ -4,7 +4,7 @@ from ..ai.agenda_generator import AgendaGenerator
 from ..domain import agenda as agenda_rules
 from ..domain.agenda import AgendaEdit, AgendaItem, DroppedItem
 from ..domain.meeting import MeetingStatus
-from ..infra.db.repositories import MeetingRepository
+from ..infra.storage.repositories import MeetingRepository
 from .session_registry import SessionRegistry
 
 # The agenda can be (re)generated or (re)confirmed until the meeting starts.

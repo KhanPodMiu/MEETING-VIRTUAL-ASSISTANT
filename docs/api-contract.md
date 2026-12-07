@@ -168,7 +168,7 @@ it writes the chosen value into the extraction.
 | POST | `/meetings/{id}/minutes/confirm` | | `Meeting` (`archived`) |
 
 `confirm` copies the meeting folder to `<MIA_DATA_DIR>/archive/<meeting_id>/`, marks the minutes `confirmed`
-and removes the working folder.
+and removes the meeting's working files (recording, transcript text, Markdown); its records stay.
 
 ### Workspaces
 

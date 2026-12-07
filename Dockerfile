@@ -40,8 +40,7 @@ ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUTF8=1 \
-    MIA_DATA_DIR=/app/data \
-    SQLALCHEMY_ECHO=false
+    MIA_DATA_DIR=/app/data
 
 EXPOSE 8000
 

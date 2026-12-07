@@ -17,7 +17,7 @@ flowchart LR
     App["Electron app<br/>src/desktop"] -- "REST + WebSocket" --> API["Python backend<br/>src/backend (FastAPI)"]
     API -- realtime STT --> EL["ElevenLabs"]
     API -- LLM --> LLM["Groq, OpenRouter fallback"]
-    API --> Data[("data/<br/>SQLite, meeting folders, archive")]
+    API --> Data[("data/<br/>JSON files, recordings, archive")]
 ```
 
 ## Run it
@@ -40,8 +40,9 @@ npm start                     # builds the UI and opens the app; it starts the b
 
 `npm run dev` opens the app with hot reload for the UI instead.
 
-Data is stored in `data/` at the repository root: a SQLite database, one folder per meeting, and confirmed
-meetings under `data/archive/`. Set `MIA_DATA_DIR` to store it elsewhere, or `DATABASE_URL` to use PostgreSQL.
+Everything is stored as files in `data/` at the repository root, with no database: one folder per meeting
+(JSON records, the recording, the minutes), `workspaces.json`, and confirmed meetings copied under `data/archive/`.
+Set `MIA_DATA_DIR` to store it elsewhere.
 
 ### Backend in Docker
 
@@ -70,9 +71,7 @@ input device. Without one, recording fails with `Error querying device -1`.
 | `ELEVENLABS_API_KEY` | | Speech-to-text |
 | `GROQ_API_KEY` | | Main LLM |
 | `OPENROUTER_API_KEY` | | Fallback LLM (optional) |
-| `MIA_DATA_DIR` | `data` | Database, meeting folders, archive, saved settings |
-| `DATABASE_URL` | SQLite in `MIA_DATA_DIR` | e.g. `postgresql+psycopg://…` |
-| `SQLALCHEMY_ECHO` | `false` | Log SQL statements |
+| `MIA_DATA_DIR` | `data` | Meetings, workspaces, archive and saved settings |
 | `MIA_CORS_ORIGINS` | `app://documeet,http://localhost:5173` | Origins allowed to call the backend |
 | `MIA_BACKEND_URL` | | Desktop app only: use this backend instead of starting one |
 | `MIA_PYTHON` | `.venv` Python | Desktop app only: the Python that runs the backend |
@@ -80,7 +79,7 @@ input device. Without one, recording fails with `Error querying device -1`.
 
 ## Documentation
 
-- [Architecture](docs/architecture.md): processes, backend layers, design patterns, live pipeline, data model
+- [Architecture](docs/architecture.md): processes, backend layers, design patterns, live pipeline, data files
 - [API contract](docs/api-contract.md): REST endpoints, WebSocket events, error codes
 - [Conventions](docs/conventions.md): code rules and how to add an endpoint, a provider or a page
 - [Decisions](docs/adr/): why the backend is layered, why Electron only, why managed AI APIs

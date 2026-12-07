@@ -6,8 +6,8 @@ from ..core.errors import ConflictError, UpstreamError
 from ..domain.meeting import Meeting, MeetingStatus
 from ..domain.minutes import Minutes
 from ..domain.session import Artifacts, MeetingSession
-from ..infra.db.repositories import MeetingRepository
 from ..infra.storage.local_archive import ArchiveError
+from ..infra.storage.repositories import MeetingRepository
 from ..ports import ArchiveStorage
 from .extraction_service import ExtractionService
 from .session_registry import SessionRegistry
@@ -118,6 +118,7 @@ class MinutesService:
             session.meeting.move_to(MeetingStatus.ARCHIVED)
             self._meetings.confirm_minutes(session.meeting, updated_at)
             minutes.status, minutes.updated_at = "confirmed", updated_at
-            # The working folder goes only after the archive copy and the database update succeeded.
-            shutil.rmtree(session.root, ignore_errors=True)
+            # The working files go only after the archive copy and the saved records succeeded.
+            for folder in Artifacts.FOLDERS:
+                shutil.rmtree(session.root / folder, ignore_errors=True)
             return session.meeting.model_copy()

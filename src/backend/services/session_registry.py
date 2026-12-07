@@ -1,24 +1,22 @@
 import threading
-from pathlib import Path
 
 from ..core.errors import NotFoundError
 from ..domain.meeting import Meeting, MeetingStatus
 from ..domain.session import Artifacts, MeetingSession
-from ..infra.db.repositories import MeetingRepository
+from ..infra.storage.repositories import MeetingRepository
 
 
 class SessionRegistry:
     """The meetings in memory (Identity Map): one MeetingSession per meeting id, loaded from
-    the database on first use."""
+    its files on first use."""
 
-    def __init__(self, repository: MeetingRepository, data_dir: Path):
-        self.data_dir = data_dir
+    def __init__(self, repository: MeetingRepository):
         self._repository = repository
         self._sessions: dict[str, MeetingSession] = {}
         self._lock = threading.Lock()
 
     def create(self, meeting: Meeting) -> MeetingSession:
-        root = self.data_dir / meeting.id
+        root = self._repository.folder(meeting.id)
         root.mkdir(parents=True)  # session.path() creates sub-folders on demand
         session = MeetingSession(meeting, root)
         with self._lock:
@@ -29,7 +27,7 @@ class SessionRegistry:
         with self._lock:
             session = self._sessions.get(meeting_id)
             if session is None:
-                session = self._repository.load(meeting_id, self.data_dir)
+                session = self._repository.load(meeting_id)
                 if session is None:
                     raise NotFoundError(f"No meeting with id {meeting_id}", code="MEETING_NOT_FOUND")
                 self._recover(session)

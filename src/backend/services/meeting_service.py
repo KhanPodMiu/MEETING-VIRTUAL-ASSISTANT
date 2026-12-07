@@ -6,7 +6,7 @@ from ..core.clock import now
 from ..core.errors import NotFoundError
 from ..domain.meeting import Meeting, MeetingStatus
 from ..domain.transcript import Segment
-from ..infra.db.repositories import MeetingRepository, WorkspaceRepository
+from ..infra.storage.repositories import MeetingRepository, WorkspaceRepository
 from .session_registry import SessionRegistry
 
 

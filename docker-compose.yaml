@@ -13,7 +13,6 @@ services:
       - .env
     environment:
       MIA_DATA_DIR: /app/data
-      SQLALCHEMY_ECHO: "${SQLALCHEMY_ECHO:-false}"
       # Defaults to the WSLg socket (Windows); macOS/Linux override these in .env, see README.
       PULSE_SERVER: "${PULSE_SERVER:-unix:/mnt/wslg/PulseServer}"
     volumes:

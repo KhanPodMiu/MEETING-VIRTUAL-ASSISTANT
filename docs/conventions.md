@@ -18,7 +18,7 @@ How code is organised and how to extend it. The layers themselves are described 
 ### Imports
 
 - Relative imports inside the package (`from ..domain.meeting import Meeting`).
-- `domain/` imports only `core/`. It never imports FastAPI, SQLAlchemy, `httpx` or a provider SDK.
+- `domain/` imports only `core/`. It never imports FastAPI, `httpx` or a provider SDK, and never reads files.
 - `ai/` and `services/` depend on the Protocols in `ports.py`, never on a concrete provider class.
 - Only `container.py` creates repositories, providers and services. Nothing else calls their constructors.
 - Routers get dependencies through `c: ContainerDep` and call **one** service method. A router holds no logic.
@@ -46,7 +46,7 @@ How code is organised and how to extend it. The layers themselves are described 
 ### Concurrency
 
 - Every `MeetingSession` access goes through `with session:` (an `RLock`).
-- **Never call the LLM, the STT provider or the database inside the lock.** Copy what you need, release the
+- **Never call the LLM or the STT provider inside the lock.** Copy what you need, release the
   lock, do the slow call, then lock again, check the status again and apply the result.
 - Blocking calls inside the event loop (`LiveSession`) run through `asyncio.to_thread`.
 

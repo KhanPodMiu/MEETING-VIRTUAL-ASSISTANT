@@ -9,12 +9,11 @@ from .ai.item_extractor import ItemExtractor
 from .ai.meeting_assistant import MeetingAssistant
 from .ai.minutes_writer import MinutesWriter
 from .core.config import Config
-from .infra.db.engine import create_session_factory, create_tables
-from .infra.db.repositories import MeetingRepository, WorkspaceRepository
 from .infra.documents.markitdown_converter import MarkItDownConverter
 from .infra.llm.providers import GroqProvider, OpenRouterProvider
 from .infra.llm.resilient_client import ResilientLLMClient
 from .infra.storage.local_archive import LocalArchiveStorage
+from .infra.storage.repositories import MeetingRepository, WorkspaceRepository
 from .infra.stt.elevenlabs_realtime import ElevenLabsRealtimeTranscriber
 from .services.agenda_service import AgendaService
 from .services.document_service import DocumentService
@@ -34,11 +33,9 @@ FALLBACK_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 class Container:
     def __init__(self, config: Config):
         self.config = config
-        self._db = create_session_factory(config.database_url, config.sql_echo)
-
-        meetings = MeetingRepository(self._db)
-        workspaces = WorkspaceRepository(self._db)
-        self.registry = SessionRegistry(meetings, config.data_dir)
+        meetings = MeetingRepository(config.data_dir / "meetings")
+        workspaces = WorkspaceRepository(config.data_dir / "workspaces.json", meetings)
+        self.registry = SessionRegistry(meetings)
 
         primary = GroqProvider(PRIMARY_MODEL)
         llm = ResilientLLMClient([primary, primary, OpenRouterProvider(FALLBACK_MODEL)])
@@ -62,6 +59,5 @@ class Container:
         )
 
     def start(self) -> None:
-        create_tables(self._db)
         # Keys saved in the app replace the ones from .env, so they must be in place before the first request.
         self.settings.apply_saved()

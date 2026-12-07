@@ -27,5 +27,5 @@ Split the backend into layers: `api` → `services` → `domain` / `ai` → `por
 - Status rules live in one table (`TRANSITIONS`), so an invalid move fails the same way everywhere.
 - More files and one level of indirection. Small changes now touch a router, a service and sometimes a domain
   module.
-- The repositories are concrete SQLAlchemy classes, not behind a port: there is a single database layer, and a
-  second implementation is not expected.
+- The repositories are concrete classes over JSON files, not behind a port: there is a single storage layer.
+  Moving to a database means rewriting `infra/storage/repositories.py` with the same methods.

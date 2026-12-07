@@ -19,7 +19,7 @@ flowchart LR
     Mic --> API
     API -- "WebSocket audio" --> ElevenLabs["ElevenLabs<br/>realtime STT"]
     API -- HTTPS --> Groq["Groq<br/>(OpenRouter as fallback)"]
-    API --> Data[("data/<br/>SQLite + meeting folders + archive")]
+    API --> Data[("data/<br/>JSON files, recordings, archive")]
 ```
 
 The backend records the microphone itself (`sounddevice`), so the renderer never handles audio. The contract
@@ -66,7 +66,7 @@ flowchart TB
     services --> ai["ai/<br/>LLM tasks + prompts"]
     ai --> ports["ports.py<br/>interfaces"]
     services --> ports
-    infra["infra/<br/>db, llm, stt, documents, storage"] -. implements .-> ports
+    infra["infra/<br/>storage, llm, stt, documents"] -. implements .-> ports
     container["container.py"] -. wires .-> api & services & infra
 ```
 
@@ -76,7 +76,7 @@ flowchart TB
 | `domain/` | Pydantic entities and pure rules: `Meeting` + status transitions, agenda proposal and state machine, evidence checks, `ExtractionLedger` (merge, conflicts), minutes rendering, `MeetingSession` | `core` |
 | `ports.py` | Protocols: `LLMClient`, `RealtimeTranscriber`, `DocumentConverter`, `ArchiveStorage` | nothing from the app |
 | `ai/` | One class per LLM task (`AgendaGenerator`, `AgendaTracker`, `ItemExtractor`, `MinutesWriter`, `MeetingAssistant`); prompts and JSON schemas in `ai/prompts/` | `core`, `domain`, `ports` |
-| `infra/` | `db/` (SQLAlchemy models, repositories), `llm/` (Groq, OpenRouter, `ResilientLLMClient`), `stt/` (ElevenLabs realtime), `documents/` (MarkItDown), `storage/` (local archive) | `core`, `domain`, `ports` |
+| `infra/` | `storage/` (JSON file repositories, local archive), `llm/` (Groq, OpenRouter, `ResilientLLMClient`), `stt/` (ElevenLabs realtime), `documents/` (MarkItDown) | `core`, `domain`, `ports` |
 | `services/` | Use cases, one service per resource, plus `SessionRegistry` and `LiveMeetingService` | `core`, `domain`, `ai`, `ports`; from `infra/` only the repositories and the `ConversionError` / `ArchiveError` types |
 | `api/` | FastAPI routers: parse the request, call one service method, return its result | `services`, `domain`, `container`, response models from `ai` |
 | `container.py` | Builds every repository, adapter and service once | everything |
@@ -87,23 +87,27 @@ flowchart TB
 | Pattern | Where | Why |
 |---|---|---|
 | Composition root / dependency injection | `container.py`, `api/deps.py` | One place decides which implementation is used; a router gets the container through `Depends` |
-| Repository | `infra/db/repositories.py` | Services never see SQLAlchemy; switching SQLite ↔ PostgreSQL is a `DATABASE_URL`. The repositories are concrete classes, not a port: there is one database layer |
+| Repository | `infra/storage/repositories.py` | Services never read or write files themselves. The repositories are concrete classes, not a port: there is one storage layer |
 | Strategy / Adapter (ports) | `ports.py` + `infra/*` | A new LLM, STT or storage provider is one class with the same methods |
 | Template Method | `infra/llm/providers.py` | `ChatCompletionsProvider.request` does the HTTP call; Groq and OpenRouter only add their payload fields |
 | Chain of responsibility | `ResilientLLMClient` | Tries Groq twice, then OpenRouter; checks every answer against the JSON schema before accepting it |
 | State | `MeetingStatus` + `TRANSITIONS` in `domain/meeting.py`, `AgendaStateMachine` | Every allowed status change is in one table; anything else raises `InvalidStateError` |
-| Identity map | `SessionRegistry` | One in-memory `MeetingSession` per meeting, loaded from the database once, guarded by its lock |
+| Identity map | `SessionRegistry` | One in-memory `MeetingSession` per meeting, loaded from its files once, guarded by its lock |
 | Observer | `LiveSession` emit callback | The live run publishes events; the WebSocket router only forwards them |
 
 ### State and storage
 
-- **Database** (SQLite at `data/documeet.db` by default, PostgreSQL with `DATABASE_URL`): meetings, documents,
-  agenda items, transcripts, minutes, action items, workspaces. Tables are created at start-up.
-- **Meeting folder** `data/<meeting_id>/`: the recording (`during_meeting/audio/record.wav`), the transcript
-  files and the minutes Markdown.
-- **Archive** `data/archive/<meeting_id>/`: confirming the minutes copies the meeting folder here and deletes the
-  working folder. Another `ArchiveStorage` (for example Supabase Storage) can replace `LocalArchiveStorage` in
-  `container.py`.
+There is no database: everything is a file under `MIA_DATA_DIR` (default `data/`), laid out in
+[Data files](#data-files).
+
+- **Meeting records** `data/meetings/<meeting_id>/*.json`: the meeting, its documents, agenda, transcript and
+  minutes. Each file is rewritten whole through a temporary file and a rename, so a crash never leaves half a file.
+- **Working files** `data/meetings/<meeting_id>/during_meeting/` and `post_meeting/`: the recording, the
+  transcript text files and the minutes Markdown.
+- **Archive** `data/archive/<meeting_id>/`: confirming the minutes copies the meeting folder here, then deletes
+  its working files; the JSON records stay. Another `ArchiveStorage` (for example Supabase Storage) can replace
+  `LocalArchiveStorage` in `container.py`.
+- **Workspaces** `data/workspaces.json`.
 - **Settings** `data/settings.json`: API keys typed in the app.
 - **In memory only**: extractions and conflicts (`ExtractionLedger`), Q&A history. After a restart, reading the
   extractions of a finished meeting runs the extractor again over its transcript.
@@ -157,90 +161,26 @@ stateDiagram-v2
     archived --> [*]
 ```
 
-## Data model
+## Data files
 
-```mermaid
-erDiagram
-    workspaces ||--o{ meetings : "groups"
-    meetings |o--o{ meetings : "follows_up"
-    meetings ||--o{ documents : "has"
-    meetings ||--o{ agenda_items : "has"
-    meetings ||--o| transcripts : "has"
-    meetings ||--o| meeting_minutes : "produces"
-    meetings ||--o{ action_items : "tracks"
-
-    workspaces {
-        varchar id PK
-        varchar name
-        varchar icon
-        varchar color
-        varchar created_at
-    }
-    meetings {
-        varchar id PK
-        text topic
-        varchar language
-        int duration_minutes
-        varchar status
-        json planned_points
-        varchar previous_meeting_id FK
-        varchar workspace_id FK
-        varchar created_at
-        varchar started_at
-        varchar ended_at
-    }
-    documents {
-        varchar meeting_id PK,FK
-        varchar id PK
-        varchar filename
-        varchar mime_type
-        int size_bytes
-        varchar uploaded_at
-        text text
-        json headings
-    }
-    agenda_items {
-        varchar meeting_id PK,FK
-        varchar id PK
-        text title
-        text description
-        varchar source
-        int importance
-        int urgency
-        int relevance
-        float priority_score
-        int estimated_minutes
-        int order_index
-        varchar state
-        varchar started_at
-        varchar ended_at
-        bool needs_confirmation
-    }
-    transcripts {
-        varchar meeting_id PK,FK
-        json segments
-        text full_text
-        varchar updated_at
-    }
-    meeting_minutes {
-        varchar meeting_id PK,FK
-        varchar status
-        text summary
-        json decisions
-        json unresolved_issues
-        text markdown
-        varchar updated_at
-    }
-    action_items {
-        int id PK
-        varchar meeting_id FK
-        int position
-        text task
-        varchar assignee
-        varchar due
-        text quote
-        varchar status
-    }
+```
+data/
+  settings.json                 API keys typed in the app
+  workspaces.json               [Workspace]
+  meetings/<meeting_id>/
+    meeting.json                Meeting
+    documents.json              [StoredDocument]: Document + the converted text and headings
+    agenda.json                 [AgendaItem]
+    transcript.json             { segments: [Segment], full_text, updated_at }
+    minutes.json                Minutes, with its action_items
+    during_meeting/audio/record.wav
+    during_meeting/transcript/transcript.txt, transcript_live.tsv
+    post_meeting/meeting_minutes/minutes_draft.md, minutes_final.md
+  archive/<meeting_id>/         copy of the meeting folder at confirmation
 ```
 
-Columns typed `json` are `JSONB` on PostgreSQL.
+The JSON shapes are the domain models of the same name (see [api-contract.md](api-contract.md#schemas)).
+A meeting points to others by id: `previous_meeting_id` (the meeting it follows up) and `workspace_id`.
+Deleting a workspace clears `workspace_id` in every `meeting.json` that used it.
+
+Listing meetings reads every `meeting.json`, which is fine for a personal app with hundreds of meetings.

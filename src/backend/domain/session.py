@@ -18,6 +18,8 @@ class Artifacts:
     LIVE_TRANSCRIPT = "during_meeting/transcript/transcript_live.tsv"
     MINUTES_DRAFT = "post_meeting/meeting_minutes/minutes_draft.md"
     MINUTES_FINAL = "post_meeting/meeting_minutes/minutes_final.md"
+    # The folders above, removed once the meeting is archived (its JSON records stay).
+    FOLDERS = ("during_meeting", "post_meeting")
 
 
 class MeetingSession:

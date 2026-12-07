@@ -1,8 +1,8 @@
 from ..core.clock import now
 from ..core.errors import AppError
 from ..domain.document import MAX_FILE_BYTES, MIME_TYPES, Document, StoredDocument, file_extension, markdown_headings
-from ..infra.db.repositories import MeetingRepository
 from ..infra.documents.markitdown_converter import ConversionError
+from ..infra.storage.repositories import MeetingRepository
 from ..ports import DocumentConverter
 from .session_registry import SessionRegistry
 

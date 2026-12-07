@@ -18,7 +18,7 @@ from ..domain.agenda import AgendaStateMachine
 from ..domain.meeting import Meeting, MeetingStatus
 from ..domain.session import Artifacts, MeetingSession
 from ..domain.transcript import Segment
-from ..infra.db.repositories import MeetingRepository
+from ..infra.storage.repositories import MeetingRepository
 from ..ports import RealtimeTranscriber
 from .extraction_service import ExtractionService
 from .session_registry import SessionRegistry
