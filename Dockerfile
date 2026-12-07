@@ -6,12 +6,10 @@ WORKDIR /app
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
-COPY pyproject.toml README.md ./
-COPY src/__init__.py ./src/__init__.py
-COPY src/backend ./src/backend
+COPY requirements.txt ./
 
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -e .
+    && pip install --no-cache-dir -r requirements.txt
 
 # ==============================================================================
 # Stage 2: Lightweight Runtime

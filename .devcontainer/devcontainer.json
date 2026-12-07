@@ -21,7 +21,7 @@
             "label": "Vite Frontend Dev Server"
         }
     },
-    "postCreateCommand": "python -m pip install --upgrade pip && python -m pip install -e \".[dev]\" && npm --prefix src/desktop ci",
+    "postCreateCommand": "python -m pip install --upgrade pip && python -m pip install -r requirements.txt ruff && npm --prefix src/desktop ci",
     "customizations": {
         "vscode": {
             "extensions": [

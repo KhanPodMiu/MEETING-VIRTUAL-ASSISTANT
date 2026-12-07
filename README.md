@@ -31,7 +31,7 @@ cp .env.example .env          # optional: fill in the keys here, or later in Set
 
 python -m venv .venv
 source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e .
+pip install -r requirements.txt
 
 cd src/desktop
 npm install
@@ -85,10 +85,9 @@ input device. Without one, recording fails with `Error querying device -1`.
 - [Conventions](docs/conventions.md): code rules and how to add an endpoint, a provider or a page
 - [Decisions](docs/adr/): why the backend is layered, why Electron only, why managed AI APIs
 
-Check the backend with `ruff check src/backend` (also run in CI).
+Check the backend with `pip install ruff && ruff check src/backend` (also run in CI).
 
 ## Credits
 
 DocuMeet started as a group project for the course CSC10014 (Computational Thinking), domain D, Meeting
-Intelligence Assistant, by Võ Lê Nam Khánh Ann (leader), Ngô Phước Toàn (vice-leader), Nguyễn Thành Tài,
-Nguyễn Cao An Bình, Đoàn Khánh Hưng and Bùi Đăng Khôi. This repository is a personal fork that restructures it.
+Intelligence Assistant. This repository is a fork that restructures it.
