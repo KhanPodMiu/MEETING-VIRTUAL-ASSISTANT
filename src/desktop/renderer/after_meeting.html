@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Review minutes · DocuMeet</title>
     <link rel="icon" href="/logo.svg" />
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/app.css" />
-    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/styles/main.css" />
   </head>
   <body data-page="after">
     <div class="shell">
@@ -18,7 +16,7 @@
       <span class="header__spacer"></span>
 
       <div class="after-actions">
-        <!-- Chỉ hiện khi biên bản đã chốt: chọn workspace bằng bàn phím hoặc chuột, thay cho kéo thả ở sidebar. -->
+        <!-- Shown once the minutes are confirmed: a keyboard-friendly way to file them, besides dragging in the sidebar. -->
         <div id="workspace-box" class="after-workspace" hidden>
           <label class="after-workspace__label" for="workspace-select">Workspace</label>
           <select id="workspace-select" class="select"></select>
@@ -37,7 +35,7 @@
         </div>
         <h2 id="minutes-title" class="visually-hidden">Meeting minutes</h2>
         <div id="minutes" class="md after-minutes" hidden></div>
-        <!-- Soạn thảo Markdown: lưu bằng PUT .../minutes, cả khi biên bản đã chốt. -->
+        <!-- Markdown editor: saved with PUT .../minutes, also after the minutes are confirmed. -->
         <div id="minutes-editor" class="minutes-editor" hidden>
           <label class="visually-hidden" for="minutes-text">Minutes (Markdown)</label>
           <textarea id="minutes-text" class="input minutes-editor__text" spellcheck="false"></textarea>
@@ -53,9 +51,9 @@
         </div>
       </section>
 
-      <!-- ============ PHẢI ============ -->
+      <!-- ============ Right ============ -->
       <div class="after-side">
-        <!-- Xung đột phải được chọn trước khi confirm (backend trả 409 UNRESOLVED_CONFLICTS); mục thiếu trường chỉ để xem lại. -->
+        <!-- Conflicts must be settled before confirming (409 UNRESOLVED_CONFLICTS); items missing a field are only a reminder. -->
         <section class="card" aria-labelledby="check-title">
           <div class="card__head">
             <h2 id="check-title" class="card__title card__title--sm">Before you confirm</h2>
@@ -82,6 +80,6 @@
       </div>
     </div>
 
-    <script type="module" src="/js/after.js"></script>
+    <script type="module" src="/js/pages/review.js"></script>
   </body>
 </html>

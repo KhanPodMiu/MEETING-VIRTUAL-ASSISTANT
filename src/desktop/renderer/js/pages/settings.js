@@ -1,12 +1,11 @@
-import { api } from './api.js';
-import './shell.js';
-
-const $ = (id) => document.getElementById(id);
+import { api } from '../core/api.js';
+import { $, hideError, showError } from '../core/dom.js';
+import '../components/shell.js';
 
 // What each key is for, written for the person typing it. Names come from the backend; an
 // unknown one is still listed, just without a description.
 const KEY_INFO = {
-  ELEVENLABS_API_KEY: { label: 'ElevenLabs', use: 'Turns speech into text, live and from a recording.' },
+  ELEVENLABS_API_KEY: { label: 'ElevenLabs', use: 'Turns speech into text during the meeting.' },
   GROQ_API_KEY: { label: 'Groq', use: 'The model that finds agenda items, decisions and tasks, and writes the minutes.' },
   OPENROUTER_API_KEY: { label: 'OpenRouter', use: 'Backup model, used only when Groq fails.' },
 };
@@ -17,11 +16,6 @@ const SOURCE_TEXT = {
 const REMOVE_CONFIRM_MS = 4000;
 
 const rows = new Map(); // key name -> { save, remove, input, status, form }
-
-function showError(message) {
-  $('error').textContent = message;
-  $('error').hidden = false;
-}
 
 function say(message) {
   $('keys-status').textContent = message;
@@ -115,7 +109,7 @@ function addRow(key) {
 }
 
 function apply(result) {
-  $('error').hidden = true;
+  hideError();
   for (const key of result.keys) update(rows.get(key.name) ?? addRow(key), key);
 }
 

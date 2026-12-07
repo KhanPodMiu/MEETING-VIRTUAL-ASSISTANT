@@ -1,14 +1,15 @@
-import { marked } from 'marked';
+// The review page: generate, edit and confirm the minutes, then file them under a workspace.
 import DOMPurify from 'dompurify';
-import { api } from './api.js';
-import { refreshLibrary, setCrumb } from './shell.js';
-import { openConflicts, renderReviewList } from './review.js';
+import { marked } from 'marked';
+import { api } from '../core/api.js';
+import { $, hideError, meetingIdFromUrl, showError } from '../core/dom.js';
+import { openConflicts, renderReviewList } from '../components/review-list.js';
+import { refreshLibrary, setCrumb } from '../components/shell.js';
 
-const $ = (id) => document.getElementById(id);
-const meetingId = new URLSearchParams(location.search).get('meeting');
+const meetingId = meetingIdFromUrl();
 
-let status = null; 
-let minutes = null; 
+let status = null;
+let minutes = null;
 let busy = false;
 let editing = false;
 let meeting = null; // what GET /meetings/{id} last said; the workspace select follows its workspace_id
@@ -96,14 +97,9 @@ function chooseValue(conflict, value) {
   });
 }
 
-function showError(message) {
-  $('error').textContent = message;
-  $('error').hidden = false;
-}
-
 async function run(action) {
   busy = true;
-  $('error').hidden = true;
+  hideError();
   render();
   try {
     await action();

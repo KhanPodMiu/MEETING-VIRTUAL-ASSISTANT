@@ -1,5 +1,7 @@
-// The shared "needs review" pieces for the During and After pages. Display only: every
+// The shared "needs review" pieces for the live and review pages. Display only: every
 // flag comes from fields the backend sent; the UI never decides a value itself.
+import { el } from '../core/dom.js';
+import { formatDeadline, formatTime } from '../core/format.js';
 
 export const TYPE_LABELS = {
   decision: "Decision",
@@ -9,19 +11,6 @@ export const TYPE_LABELS = {
 };
 
 const FIELD_LABELS = { assignee: "Assignee", deadline: "Deadline" };
-
-// Seconds from the meeting start (pauses excluded) as m:ss; "—" when the backend sent no time.
-export function formatTime(seconds) {
-  if (typeof seconds !== "number") return "—";
-  const whole = Math.floor(seconds);
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
-}
-
-// "2026-10-30" -> "30/10"; split instead of Date so no time zone can shift the day.
-export function formatDeadline(deadline) {
-  const [, month, day] = deadline.split("-");
-  return `${day}/${month}`;
-}
 
 const formatValue = (field, value) => (field === "deadline" ? formatDeadline(value) : value);
 
@@ -46,13 +35,6 @@ function reasons(item) {
     !item.evidence.segment_ids.length && "No evidence in the transcript",
     item.is_low_confidence && "Low confidence audio",
   ].filter(Boolean);
-}
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text != null) node.textContent = text;
-  return node;
 }
 
 function evidenceText(evidence, segmentsById) {

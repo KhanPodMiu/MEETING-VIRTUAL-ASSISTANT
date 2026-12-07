@@ -2,6 +2,7 @@
 // A page imports this file for its side effect and calls the exports below when its data changes.
 // Markup stays in each HTML file (<aside id="sidebar">, <header class="app-header">); this file
 // only fills them, always with textContent, never innerHTML.
+import { el, meetingIdFromUrl } from '../core/dom.js';
 import { icon } from './icons.js';
 import { mountLibrary } from './library.js';
 
@@ -11,17 +12,10 @@ const COLLAPSED_KEY = 'mia.sidebar';
 
 const page = document.body.dataset.page;
 const shellEl = document.querySelector('.shell');
-let meetingId = new URLSearchParams(location.search).get('meeting');
+let meetingId = meetingIdFromUrl();
 let recording = false;
 let crumbEl = null;
 let currentEl = null;
-
-function el(tag, className, ...children) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children);
-  return node;
-}
 
 function link(href, name, label, current) {
   const a = el('a', 'sidebar__link', icon(name), el('span', 'sidebar__label', label));

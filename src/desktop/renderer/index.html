@@ -5,19 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DocuMeet</title>
     <link rel="icon" href="/logo.svg" />
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/app.css" />
-    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/styles/main.css" />
   </head>
   <body data-page="home">
     <div class="shell">
       <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
       <div class="shell__main">
-    <!--
-      File này chỉ là KHUNG. Chữ và dữ liệu từ backend được js/main.js điền vào các phần có id.
-      Phần nào có thuộc tính `hidden` thì main.js sẽ bật/tắt theo trạng thái.
-      Phần có class `pending` là chỗ backend chưa có dữ liệu: để trống, chờ cập nhật.
-    -->
+    <!-- The page frame only: js/pages/home/ fills every part with an id and toggles the `hidden` ones. -->
     <header class="app-header" data-crumb="New meeting">
       <span id="meeting-meta" class="header__meta">New meeting</span>
       <span class="header__spacer"></span>
@@ -29,7 +23,7 @@
     </header>
 
     <main class="layout">
-      <!-- ============ TRÁI: thông tin cuộc họp ============ -->
+      <!-- ============ Left: meeting details ============ -->
       <section class="column column--details">
         <div class="card">
           <div class="card__head"><h1 class="card__title">Meeting details</h1></div>
@@ -69,7 +63,7 @@
             <label class="field__label" for="files">Context files<span id="file-count" class="file-count"></span></label>
             <input id="files" class="visually-hidden" type="file" accept=".md,.txt,.pdf,.docx,.doc" multiple />
             <ul id="file-list" class="file-list" aria-live="polite"></ul>
-            <!-- Vùng kéo thả: bấm vào bất kỳ đâu cũng mở hộp chọn tệp. -->
+            <!-- Drop zone: a click anywhere on it opens the file picker. -->
             <div id="dropzone" class="dropzone">
               <span>Drop a file here or <button id="browse" type="button" class="dropzone__browse">browse</button></span>
               <span class="dropzone__hint">.md, .txt, .pdf, .docx · up to 10 MB</span>
@@ -84,7 +78,7 @@
         </div>
       </section>
 
-      <!-- ============ PHẢI: agenda đề xuất ============ -->
+      <!-- ============ Right: proposed agenda ============ -->
       <section class="column column--main">
         <div class="card">
           <div id="error" class="banner banner--error" role="alert" hidden></div>
@@ -134,7 +128,7 @@
       </div>
     </div>
 
-    <!-- Mẫu cho MỖI hàng agenda. main.js sao chép mẫu này cho từng mục backend trả về. -->
+    <!-- One agenda row; js/pages/home/agenda-editor.js copies it for every item. -->
     <template id="tpl-row">
       <tr class="agenda-row">
         <td>
@@ -159,6 +153,6 @@
       </tr>
     </template>
 
-    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/home/index.js"></script>
   </body>
 </html>

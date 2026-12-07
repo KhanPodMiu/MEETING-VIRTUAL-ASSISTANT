@@ -1,0 +1,80 @@
+/* ---------- Settings ---------- */
+.settings {
+  display: flex;
+  justify-content: center;
+  padding: var(--s-6);
+}
+
+.settings__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  width: 100%;
+  max-width: 720px;
+}
+
+.settings__title {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.settings .card__title {
+  margin-bottom: var(--s-2);
+}
+
+.key-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key {
+  padding: var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.key__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.key__label {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.key__status {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.key__status--set {
+  color: var(--c-success);
+}
+
+.key__use {
+  margin: var(--s-1) 0 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.key__form {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.key__form .input {
+  flex: 1;
+  min-width: 0;
+}

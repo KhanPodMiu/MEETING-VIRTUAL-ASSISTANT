@@ -15,7 +15,7 @@ async function request(method, path, { json, form, timeoutMs = 30_000 } = {}) {
     res = await fetch(BASE + path, {
       method,
       headers: json ? { 'Content-Type': 'application/json' } : {},
-      body: json ? JSON.stringify(json) : form, 
+      body: json ? JSON.stringify(json) : form,
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (e) {
@@ -42,7 +42,7 @@ export const api = {
   // GET /meetings/{id} -> { id, status, ... }
   getMeeting: (id) => request('GET', `/meetings/${id}`),
 
-  // POST /meetings/{id}/documents -> { id, filename, ... }   (file = đối tượng File của trình duyệt)
+  // POST /meetings/{id}/documents -> { id, filename, ... }   (file: a browser File)
   uploadDocument: (id, file) => {
     const form = new FormData();
     form.append('file', file);
@@ -52,7 +52,7 @@ export const api = {
   // POST /meetings/{id}/agenda/generate -> { items, dropped, duration_minutes }
   generateAgenda: (id) => request('POST', `/meetings/${id}/agenda/generate`, { timeoutMs: 120_000 }),
 
-  // PUT /meetings/{id}/agenda -> { items } 
+  // PUT /meetings/{id}/agenda -> { items }
   saveAgenda: (id, items) => request('PUT', `/meetings/${id}/agenda`, { json: { items } }),
   getAgenda: (id) => request('GET', `/meetings/${id}/agenda`),
 
@@ -71,9 +71,9 @@ export const api = {
   getTranscript: (id) => request('GET', `/meetings/${id}/transcript`),
 
   // POST /meetings/{id}/minutes/generate -> Minutes (meeting status -> "review")
-  convertToMinutes: (id) => request('POST', `/meetings/${id}/minutes/generate`, { timeoutMs: 100_000}),
+  convertToMinutes: (id) => request('POST', `/meetings/${id}/minutes/generate`, { timeoutMs: 100_000 }),
 
-  // GET /meetings/{id}/minutes -> Minutes  (409 MINUTES_NOT_READY khi chưa generate)
+  // GET /meetings/{id}/minutes -> Minutes  (409 MINUTES_NOT_READY before they are generated)
   getMinutes: (id) => request('GET', `/meetings/${id}/minutes`),
 
   // POST /meetings/{id}/minutes/confirm -> Meeting (status "archived")  (archives the meeting folder locally)
@@ -97,5 +97,4 @@ export const api = {
   getSettings: () => request('GET', '/settings'),
   // PUT /settings { values: { NAME: "key" | null } } -> same as GET; null removes the saved key
   saveSettings: (values) => request('PUT', '/settings', { json: { values } }),
-
 };

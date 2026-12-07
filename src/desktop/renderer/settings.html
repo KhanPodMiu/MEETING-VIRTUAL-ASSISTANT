@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Settings · DocuMeet</title>
     <link rel="icon" href="/logo.svg" />
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/app.css" />
-    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/styles/main.css" />
   </head>
   <body data-page="settings">
     <div class="shell">
@@ -30,7 +28,7 @@
                 again, only its last four characters. A key you save here replaces the same key in the <code>.env</code> file.
               </p>
 
-              <!-- Mỗi hàng là một bản sao của #tpl-key; js/settings.js điền từ GET /settings. -->
+              <!-- One copy of #tpl-key per key, filled from GET /settings by js/pages/settings.js. -->
               <ul id="key-list" class="key-list"></ul>
               <p id="keys-status" class="muted" role="status"></p>
             </section>
@@ -54,6 +52,6 @@
       </li>
     </template>
 
-    <script type="module" src="/js/settings.js"></script>
+    <script type="module" src="/js/pages/settings.js"></script>
   </body>
 </html>

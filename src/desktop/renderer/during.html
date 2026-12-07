@@ -5,16 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Live meeting · DocuMeet</title>
     <link rel="icon" href="/logo.svg" />
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/app.css" />
-    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/styles/main.css" />
   </head>
   <body data-page="during">
     <div class="shell">
       <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
 
       <div class="shell__main">
-        <!-- Đường dẫn và nút lùi/tiến do js/shell.js điền; tên cuộc họp do js/during.js. -->
+        <!-- The breadcrumb and back/forward buttons come from components/shell.js. -->
         <header class="app-header" data-crumb="Live meeting"></header>
 
         <div id="error" class="banner banner--error" role="alert" hidden></div>
@@ -25,18 +23,18 @@
             <p id="meeting-meta" class="meeting__meta"></p>
 
             <div class="meeting__toolbar">
-              <button id="test-transcript" type="button" class="btn btn--primary">Start recording</button>
+              <button id="start-recording" type="button" class="btn btn--primary">Start recording</button>
               <button id="pause" type="button" class="btn" disabled aria-pressed="false">Pause</button>
-              <button id="stop-transcript" type="button" class="btn btn--dark" disabled>Stop recording</button>
+              <button id="stop-recording" type="button" class="btn btn--dark" disabled>Stop recording</button>
               <span class="meeting__spacer"></span>
               <span id="go-after-box" hidden>
                 <a id="go-after" class="btn btn--primary" href="/after_meeting.html">Go to review →</a>
               </span>
             </div>
 
-            <!-- Đồng hồ: backend chưa có timer.sync, nên chỉ vẽ thanh agenda; không đoán số giờ còn lại. -->
+            <!-- The backend sends no timer yet, so only the agenda bar is drawn; the time left is never guessed. -->
             <div class="meeting__clock">
-              <!-- Độ rộng mỗi đoạn = số phút dự kiến, màu theo trạng thái mục; during.js điền. -->
+              <!-- Each part is as wide as the item's estimated minutes and coloured by its state. -->
               <div id="clock-track" class="clock__track" role="img" aria-label="Agenda progress"></div>
               <p class="meeting__clock-note">Time left: pending update</p>
             </div>
@@ -54,15 +52,15 @@
 
             <!-- ============ Transcript ============ -->
             <section id="panel-transcript" class="tabpanel tabpanel--transcript" role="tabpanel" aria-labelledby="tab-transcript">
-              <p id="test-transcript-status" class="muted" role="status">Not connected</p>
+              <p id="recorder-status" class="muted" role="status">Not connected</p>
 
-              <!-- Mỗi câu backend chốt là một .segment; thời điểm là start_seconds của backend, thiếu thì để “—”. -->
-              <!-- Khung này tự cuộn: câu mới nhất ở dưới cùng, trừ khi người dùng đang cuộn lên đọc lại. -->
+              <!-- One .segment per sentence the backend committed; its time is start_seconds, or “—” when missing. -->
+              <!-- Follows the newest sentence unless the user scrolled up to read an older one. -->
               <div id="transcript-scroll" class="scroll-panel" tabindex="0" aria-label="Transcript">
-                <div id="test-transcript-final"></div>
+                <div id="transcript-lines"></div>
                 <div class="segment segment--partial" aria-live="polite">
                   <span class="segment__time"></span>
-                  <p id="test-transcript-partial" class="segment__text"></p>
+                  <p id="transcript-partial" class="segment__text"></p>
                 </div>
               </div>
 
@@ -83,7 +81,7 @@
 
             <!-- ============ Captured ============ -->
             <section id="panel-captured" class="tabpanel" role="tabpanel" aria-labelledby="tab-captured" hidden>
-              <!-- Trên cùng để host thấy ngay: xung đột (chọn một giá trị) và mục thiếu trường / thiếu bằng chứng. -->
+              <!-- First, so the host sees them at once: conflicts to settle and items missing a field or evidence. -->
               <div class="tabpanel__section">
                 <h2 class="tabpanel__title">Needs your choice</h2>
                 <div class="scroll-panel" tabindex="0" aria-label="Items that need your choice">
@@ -94,7 +92,7 @@
 
               <div class="tabpanel__section">
                 <h2 class="tabpanel__title">Captured so far</h2>
-                <!-- During.js điền từ extraction.created / extraction.updated và GET .../extractions. -->
+                <!-- Filled from extraction.created / extraction.updated events and GET .../extractions. -->
                 <div class="scroll-panel" tabindex="0" aria-label="Captured items">
                   <ul id="captured-list" class="capture-list" aria-live="polite"></ul>
                 </div>
@@ -104,7 +102,7 @@
           </div>
         </main>
 
-        <!-- Thanh dưới: chỉ báo ghi âm luôn thấy khi đang ghi, mức micro và nút mở trợ lý. -->
+        <!-- Bottom bar: the recording badge, the microphone level and the assistant button. -->
         <footer class="statusbar">
           <span id="live-badge" class="live-badge" role="status" hidden></span>
           <div class="listening">
@@ -119,8 +117,8 @@
       </div>
     </div>
 
-    <!-- Cửa sổ chat của trợ lý: không modal, để vẫn bấm nguồn nhảy tới transcript. -->
-    <!-- During.js điền từ POST .../ask; chỉ giữ trong bộ nhớ trang, tải lại là mất. -->
+    <!-- The assistant window is not modal, so a source can still jump to the transcript. -->
+    <!-- Filled from POST .../ask and kept in page memory only: a reload clears it. -->
     <section id="ask-panel" class="card ask-panel" role="dialog" aria-labelledby="ask-title" hidden>
       <div class="card__head">
         <h2 id="ask-title" class="card__title card__title--sm">Ask the assistant</h2>
@@ -138,6 +136,6 @@
       </form>
     </section>
 
-    <script type="module" src="/js/during.js"></script>
+    <script type="module" src="/js/pages/live/index.js"></script>
   </body>
 </html>

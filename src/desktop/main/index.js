@@ -30,7 +30,7 @@ async function startRenderer() {
   }
   // Vite runs inside this process in dev mode, so one command starts everything.
   const { createServer } = await import('vite');
-  devServer = await createServer({ configFile: path.join(__dirname, '..', 'vite.config.js') });
+  devServer = await createServer({ configFile: path.join(__dirname, '..', 'vite.config.mjs') });
   await devServer.listen();
   rendererOrigin = new URL(devServer.resolvedUrls.local[0]).origin;
 }

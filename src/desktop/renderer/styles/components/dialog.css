@@ -1,0 +1,45 @@
+/* ---------- Dialog ---------- */
+.dialog {
+  border: 0;
+  background: var(--c-surface);
+  color: var(--c-text);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  max-width: min(440px, calc(100vw - 2 * var(--s-4)));
+  box-shadow: var(--shadow-float);
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+}
+
+.dialog__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-lg);
+}
+
+.btn--danger {
+  border-color: var(--c-error-text);
+  background: var(--c-error-text);
+  color: var(--c-on-primary);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--c-error-text) 85%, var(--c-text));
+}
+
+.header__status {
+  padding: 6px 14px;
+  font: 600 var(--fs-xs) var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
