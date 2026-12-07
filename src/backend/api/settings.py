@@ -96,7 +96,7 @@ def _invalid(value: str) -> bool:
 @router.get("", response_model=SettingsView)
 def read_settings(ctx: CtxDep):
     with _lock:
-        return _view(_read(ctx.storage.root_dir / SETTINGS_FILE))
+        return _view(_read(ctx.root_dir / SETTINGS_FILE))
 
 
 @router.put("", response_model=SettingsView)
@@ -111,7 +111,7 @@ def update_settings(body: SettingsEdit, ctx: CtxDep):
         # Names only, never the value.
         return error(400, "VALIDATION_ERROR", f"Not a valid key: {', '.join(bad)}")
 
-    path = ctx.storage.root_dir / SETTINGS_FILE
+    path = ctx.root_dir / SETTINGS_FILE
     with _lock:
         saved = _read(path)
         for name, value in cleaned.items():

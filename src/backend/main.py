@@ -60,7 +60,7 @@ app = FastAPI(lifespan=lifespan)
 # Relative "data" depends on the folder the server starts in; a desktop launcher sets MIA_DATA_DIR.
 app.state.ctx = AppContext(Path(os.getenv("MIA_DATA_DIR", "data")))
 # Keys saved in the UI replace the ones from .env, so they must be in place before the first request.
-settings.apply_saved(app.state.ctx.storage.root_dir)
+settings.apply_saved(app.state.ctx.root_dir)
 
 app.include_router(pre_meeting.router, prefix=API_PREFIX)
 app.include_router(during_meeting.router, prefix=API_PREFIX)

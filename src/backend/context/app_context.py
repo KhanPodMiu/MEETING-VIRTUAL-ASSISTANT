@@ -1,4 +1,5 @@
 import threading
+import uuid
 from pathlib import Path
 from typing import Annotated
 
@@ -8,8 +9,6 @@ from starlette.requests import HTTPConnection
 from ..database.repository import MeetingRepository
 from ..database.storage import CloudStorage
 from ..document.markdown_converter import MarkDownConverter
-from ..meeting_manager.meeting_manager import MeetingManager
-from ..meeting_manager.storage_manager import StorageManager
 from .session import MeetingSession
 
 
@@ -24,8 +23,7 @@ class AppContext:
         cloud_storage: CloudStorage | None = None,
     ):
         # Attribute get from other modules
-        self.storage = StorageManager(data_root)
-        self.meeting_manager = MeetingManager(self.storage)
+        self.root_dir = Path(data_root)
         self.converter = MarkDownConverter()
         self.meeting_repository = repository or MeetingRepository()
         self.cloud_storage = cloud_storage or CloudStorage()
@@ -35,8 +33,10 @@ class AppContext:
         self._lock = threading.Lock()
 
     def create_session(self) -> MeetingSession:
-        mc = self.meeting_manager.create_meeting()
-        session = MeetingSession(mc.meeting_id, mc.meeting_dir)
+        meeting_id = str(uuid.uuid4())
+        meeting_dir = self.root_dir / meeting_id
+        meeting_dir.mkdir(parents=True)  # session.path() creates sub-folders on demand
+        session = MeetingSession(meeting_id, meeting_dir)
         with self._lock:
             self._sessions[session.id] = session
         return session
@@ -50,7 +50,7 @@ class AppContext:
                 return self._sessions[meeting_id]
             else:
                 loaded = self.meeting_repository.load_session(
-                    meeting_id, self.storage.root_dir
+                    meeting_id, self.root_dir
                 )
                 if loaded is None:
                     raise MeetingNotFoundError(meeting_id) from None

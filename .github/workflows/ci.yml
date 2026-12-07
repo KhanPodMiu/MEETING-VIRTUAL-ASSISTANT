@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/deployment]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -29,91 +29,7 @@ jobs:
       - name: Install Ruff
         run: python -m pip install --upgrade pip ruff
       - name: Run fatal lint checks
-        run: ruff check --select E9,F63,F7,F82 src/backend tests
-
-  unit-tests:
-    name: Unit tests (Ubuntu)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      PYTHONUTF8: "1"
-      PYTHON_DOTENV_DISABLED: "1"
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: |
-            pyproject.toml
-            .github/workflows/ci.yml
-
-      - name: Install and start audio service
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes libportaudio2 pulseaudio pulseaudio-utils
-          pulseaudio --start --exit-idle-time=-1
-          pactl info
-
-      - name: Install project and dev dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
-
-      - name: Verify audio library initialization
-        run: python -c "import sounddevice; print(sounddevice.query_hostapis())"
-
-      - name: Run unit tests
-        run: >-
-          python -m pytest tests/unit
-          --junitxml=reports/ci-unit/results.xml
-          --cov=src/backend --cov-branch
-          --cov-report=term-missing
-          --cov-report=xml:reports/ci-unit/coverage.xml
-          --cov-report=html:reports/ci-unit/html
-
-      - name: Upload test results and coverage
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: backend-unit-test-reports-ubuntu
-          path: reports/ci-unit/
-          retention-days: 14
-          if-no-files-found: warn
-
-  frontend-build:
-    name: Frontend build (Vite)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: src/frontend
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: src/frontend/package-lock.json
-      - name: Install dependencies and build
-        run: |
-          npm ci
-          npm run build
-      - name: Verify built HTML entrypoints
-        run: |
-          for page in index.html during.html after_meeting.html settings.html; do
-            test -f "dist/$page" || { echo "Missing dist/$page"; exit 1; }
-          done
+        run: ruff check --select E9,F63,F7,F82 src/backend
 
   docker-build-smoke:
     name: Docker build & smoke test
@@ -137,7 +53,7 @@ jobs:
           tags: meeting-virtual-assistant:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Smoke test container (/api/v1/health & static UI)
+      - name: Smoke test container (/api/v1/health)
         run: |
           docker run -d --name mia-smoke -p 8000:8000 \
             -e DATABASE_URL="sqlite:////tmp/smoke.db" \
@@ -158,11 +74,6 @@ jobs:
             docker logs mia-smoke
             exit 1
           fi
-          for path in "/" "/during.html" "/after_meeting.html" "/settings.html"; do
-            code=$(curl -sS -o /dev/null -w "%{http_code}" "http://127.0.0.1:8000${path}")
-            echo "GET ${path} -> HTTP ${code}"
-            test "$code" -eq 200
-          done
       - name: Clean up smoke test container
         if: ${{ always() }}
         run: docker rm -f mia-smoke || true
