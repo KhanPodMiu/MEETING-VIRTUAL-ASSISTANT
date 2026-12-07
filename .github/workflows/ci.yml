@@ -28,8 +28,8 @@ jobs:
           python-version: "3.13"
       - name: Install Ruff
         run: python -m pip install --upgrade pip ruff
-      - name: Run fatal lint checks
-        run: ruff check --select E9,F63,F7,F82 src/backend
+      - name: Run lint
+        run: ruff check src/backend
 
   docker-build-smoke:
     name: Docker build & smoke test
@@ -55,11 +55,7 @@ jobs:
           cache-to: type=gha,mode=max
       - name: Smoke test container (/api/v1/health)
         run: |
-          docker run -d --name mia-smoke -p 8000:8000 \
-            -e DATABASE_URL="sqlite:////tmp/smoke.db" \
-            -e SUPABASE_URL="https://example.supabase.co" \
-            -e SUPABASE_API_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJvbGUiOiJhbm9uIn0.dummy" \
-            meeting-virtual-assistant:ci
+          docker run -d --name mia-smoke -p 8000:8000 meeting-virtual-assistant:ci
           ready=0
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/api/v1/health; then
