@@ -1,5 +1,7 @@
 """Repository pattern: every database query lives here; services only see domain objects."""
 
+from __future__ import annotations  # a method named `list` would shadow list[...] in annotations on Python 3.13
+
 from pathlib import Path
 
 from sqlalchemy import delete, select, update

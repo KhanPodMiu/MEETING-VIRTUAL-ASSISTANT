@@ -30,7 +30,9 @@ COPY --from=backend-builder /opt/venv /opt/venv
 COPY src/__init__.py ./src/__init__.py
 COPY src/backend ./src/backend
 
-RUN useradd --create-home --shell /bin/bash appuser \
+# Linux: the host's PulseAudio socket only accepts the host user, so the container user takes its UID.
+ARG APP_UID=1000
+RUN useradd --create-home --shell /bin/bash --uid "${APP_UID}" appuser \
     && mkdir -p /app/data \
     && chown -R appuser:appuser /app
 

@@ -19,7 +19,7 @@ class Config:
     @classmethod
     def from_env(cls) -> "Config":
         load_dotenv()
-        # Relative "data" depends on the folder the server starts in; the desktop app sets MIA_DATA_DIR.
+        # Relative "data" depends on the folder the server starts in (the desktop app starts it at the repo root).
         data_dir = Path(os.getenv("MIA_DATA_DIR", "data"))
         data_dir.mkdir(parents=True, exist_ok=True)
         origins = os.getenv("MIA_CORS_ORIGINS")

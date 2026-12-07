@@ -1,3 +1,5 @@
+from __future__ import annotations  # a method named `list` would shadow list[...] in annotations on Python 3.13
+
 import uuid
 
 from ..core.clock import now

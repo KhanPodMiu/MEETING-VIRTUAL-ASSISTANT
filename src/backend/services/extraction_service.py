@@ -1,3 +1,5 @@
+from __future__ import annotations  # a method named `list` would shadow list[...] in annotations on Python 3.13
+
 from ..ai.item_extractor import ItemExtractor
 from ..core.clock import today
 from ..core.errors import AppError, ConflictError, InvalidStateError, NotFoundError, UnprocessableError
