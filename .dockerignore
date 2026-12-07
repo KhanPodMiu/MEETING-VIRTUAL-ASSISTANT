@@ -19,10 +19,8 @@ env/
 pip-log.txt
 reports/
 
-# Frontend & Desktop local builds/deps
+# The desktop app is not part of the backend image
 node_modules/
-src/frontend/node_modules/
-src/frontend/dist/
 src/desktop/
 
 # Tests, Docs, Tools & Runtime Data

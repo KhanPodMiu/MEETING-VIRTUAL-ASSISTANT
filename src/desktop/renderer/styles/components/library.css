@@ -1,0 +1,279 @@
+/* ---------- Library: minutes and workspaces in the sidebar ---------- */
+.sidebar__library {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lib__section,
+.ws {
+  border-radius: var(--r-sm);
+}
+
+/* The dimmed outline a minutes item gets while it is dragged over a place it can be dropped. */
+.lib__section.is-drop,
+.ws.is-drop {
+  background: var(--c-primary-soft);
+  outline: 1.5px dashed var(--c-primary);
+}
+
+.lib__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: var(--s-1);
+}
+
+.lib__head .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+
+.lib__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lib__item {
+  display: block;
+  min-height: 32px;
+  padding: 5px var(--s-3);
+  border-radius: var(--r-sm);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  cursor: grab;
+}
+
+.lib__item:hover {
+  background: var(--c-surface-muted);
+}
+
+.lib__item[aria-current="page"] {
+  background: var(--c-surface-muted);
+  font-weight: 500;
+}
+
+.lib__item.is-dragging {
+  opacity: 0.45;
+}
+
+.lib__title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib__empty {
+  margin: var(--s-1) var(--s-3) var(--s-2);
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  list-style: none;
+}
+
+.lib__message {
+  color: var(--c-error-text);
+}
+
+/* A workspace: colour comes from its name, drawn on the icon only */
+.ws-color--violet { --ws-color: var(--c-primary); color: var(--ws-color); }
+.ws-color--teal { --ws-color: var(--c-ai); color: var(--ws-color); }
+.ws-color--green { --ws-color: var(--c-success); color: var(--ws-color); }
+.ws-color--amber { --ws-color: var(--c-amber); color: var(--ws-color); }
+.ws-color--red { --ws-color: var(--c-error-text); color: var(--ws-color); }
+.ws-color--blue { --ws-color: var(--c-info-text); color: var(--ws-color); }
+.ws-color--pink { --ws-color: var(--c-pink); color: var(--ws-color); }
+
+.ws__row {
+  display: flex;
+  align-items: center;
+}
+
+.ws__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--c-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws__toggle:hover {
+  background: var(--c-surface-muted);
+}
+
+.ws__chevron {
+  display: grid;
+  flex: none;
+  color: var(--c-text-muted);
+  transition: transform var(--dur-micro, 120ms);
+}
+
+.ws__toggle[aria-expanded="true"] .ws__chevron {
+  transform: rotate(90deg);
+}
+
+.ws__icon {
+  display: grid;
+  flex: none;
+  color: var(--ws-color);
+}
+
+.ws__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws__count {
+  flex: none;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+
+/* The pencil is there for keyboard users all the time and shows up for the mouse on hover. */
+.ws__edit {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+}
+
+.ws__row:hover .ws__edit,
+.ws__edit:focus-visible {
+  opacity: 1;
+}
+
+.ws__items {
+  padding-left: var(--s-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws__chevron {
+    transition: none;
+  }
+}
+
+/* ---------- New / edit workspace window ---------- */
+.dialog {
+  width: min(440px, calc(100vw - 2 * var(--s-5)));
+  padding: var(--s-5);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--shadow-float);
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+}
+
+.dialog__title {
+  margin: 0 0 var(--s-4);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.dialog__form .field,
+.pick {
+  margin: 0;
+}
+
+.pick {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pick legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+
+.pick__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.pick__face {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+
+.pick__face:hover {
+  background: var(--c-surface-muted);
+}
+
+/* A colour swatch is a filled dot in that colour; the chosen one has a ring, and the radio keeps the name for screen readers. */
+.pick__face.ws-color--violet::before,
+.pick__face.ws-color--teal::before,
+.pick__face.ws-color--green::before,
+.pick__face.ws-color--amber::before,
+.pick__face.ws-color--red::before,
+.pick__face.ws-color--blue::before,
+.pick__face.ws-color--pink::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pick__option input:checked + .pick__face {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 2px var(--c-primary);
+}
+
+.pick__option input:focus-visible + .pick__face {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.dialog__error {
+  margin: 0;
+  color: var(--c-error-text);
+  font-size: var(--fs-sm);
+}
+
+.dialog__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.dialog__spacer {
+  flex: 1;
+}
+
+.dialog__note {
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}

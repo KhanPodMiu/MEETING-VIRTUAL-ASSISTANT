@@ -249,9 +249,8 @@ CLAUDE.md
 .codegraph
 
 # Front end (Vite)
-src/frontend/node_modules/
 node_modules/
-src/frontend/dist/
+src/desktop/renderer/dist/
 .vite/
 
 # macOS

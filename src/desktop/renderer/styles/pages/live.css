@@ -1,0 +1,690 @@
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--c-error-bg);
+  color: var(--c-error-text);
+  font: 600 var(--fs-xs) var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.live-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.live-badge--paused {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text);
+}
+
+.card__count {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.card__title--sm {
+  font-size: var(--fs-md);
+}
+
+/* Timer strip */
+.clock {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: center;
+}
+
+@media (max-width: 1023px) {
+  .clock {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+}
+
+.clock__track {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  margin: var(--s-2) 0;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--c-track);
+}
+
+.clock__seg {
+  flex-basis: 0;
+  background: var(--c-track);
+}
+
+.clock__seg--concluded,
+.clock__seg--discussed {
+  background: var(--c-success-strong);
+}
+
+.clock__seg--in_progress {
+  background: var(--c-amber);
+}
+
+/* Agenda cards */
+.agenda-card {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.agenda-card--active {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  box-shadow: 0 0 0 1px var(--c-primary);
+}
+
+.agenda-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-weight: 600;
+}
+
+.agenda-card__meta {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.state-badge {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-surface-muted);
+  color: var(--c-text-muted);
+  font: 500 var(--fs-xs) var(--font-mono);
+}
+
+.state-badge--in_progress {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text);
+}
+
+.state-badge--discussed {
+  background: var(--c-info-bg);
+  color: var(--c-info-text);
+}
+
+.state-badge--concluded {
+  background: var(--c-success-soft);
+  color: var(--c-success-strong);
+}
+
+/* Transcript */
+.scroll-panel {
+  max-height: min(60vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+/* Side panels stack, so each keeps a shorter box and the host sees all of them. */
+.scroll-panel--short {
+  max-height: min(40vh, 380px);
+}
+
+.scroll-panel:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+
+.segment__time {
+  padding-top: 3px;
+  font: var(--fs-xs) var(--font-mono);
+  color: var(--c-text-muted);
+}
+
+.segment__text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.segment--partial {
+  color: var(--c-text-muted);
+  font-style: italic;
+}
+
+.segment--partial:empty {
+  display: none;
+}
+
+.listening {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-border);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.listening progress {
+  flex: none;
+  width: 72px;
+  height: 8px;
+  accent-color: var(--c-primary);
+}
+
+.segment--low .segment__text {
+  padding: var(--s-1) var(--s-2);
+  border: 1px dashed var(--c-warn-border);
+  border-radius: var(--r-sm);
+  background: var(--c-warn-bg);
+}
+
+.segment__note {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--c-warn-text);
+}
+
+/* Extraction tags under a transcript sentence: the type is always written out, not only coloured. */
+.seg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-1);
+}
+
+.seg-tag {
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-hover);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.seg-tag--decision {
+  background: var(--c-info-bg);
+  color: var(--c-info-text);
+}
+
+.seg-tag--unresolved_issue {
+  background: var(--c-surface-muted);
+  color: var(--c-text-muted);
+}
+
+.seg-tag--confirm {
+  box-shadow: inset 0 0 0 1px var(--c-warn-border);
+}
+
+/* Captured so far */
+.capture-list {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capture {
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.capture--confirm {
+  border-color: var(--c-warn-border);
+  background: var(--c-warn-bg);
+}
+
+.capture__type {
+  margin: 0;
+  font: 600 var(--fs-xs) var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+}
+
+.capture--confirm .capture__type {
+  color: var(--c-warn-text);
+}
+
+.capture__content {
+  margin: var(--s-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.capture__meta {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.capture__flag {
+  color: var(--c-error-text);
+  font-weight: 500;
+}
+
+/* Assistant (not connected yet) */
+.ask {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.ask .input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* In-meeting Q&A */
+/* The list is a grid: without this a long one-line source chip widens the card past the panel. */
+#ask-list > li {
+  min-width: 0;
+}
+
+.ask__question {
+  margin: 0 0 var(--s-1);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* AI suggestion: dashed border + its text label, so it never looks like an official decision. */
+.capture--ai {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--c-ai) 60%, var(--c-border));
+  background: var(--c-ai-soft);
+}
+
+.capture--ai .capture__type {
+  color: var(--c-ai);
+}
+
+.ask__source {
+  max-width: 100%;
+  border: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; /* CSS cuts whole glyphs, so no diacritic is split */
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ask__source:hover:not(:disabled) {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+.ask__source:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.ask__source:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* The line a Q&A source points to, briefly highlighted after the jump. */
+.segment--focus {
+  border-radius: var(--r-sm);
+  background: var(--c-warn-bg);
+  box-shadow: 0 0 0 2px var(--c-warn-border);
+}
+
+.ask__starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.ask__starter {
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.ask__starter:hover:not(:disabled) {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+/* Small text buttons under an answer: Copy, Try again. */
+.ask__action {
+  margin-top: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-primary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ask__action:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.ask__starter:focus-visible,
+.ask__action:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.ask__starter:disabled,
+.ask__action:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* The assistant lives in a floating window, so a long agenda or capture list never pushes it down. */
+.ask-fab {
+  position: fixed;
+  right: var(--s-5);
+  bottom: var(--s-5);
+  z-index: 40;
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-pop);
+}
+
+.ask-fab__badge {
+  font-weight: 500;
+}
+
+.ask-panel {
+  position: fixed;
+  right: var(--s-5);
+  bottom: var(--s-5);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 2 * var(--s-5)));
+  max-height: min(640px, calc(100vh - var(--header-h) - 2 * var(--s-5)));
+  box-shadow: var(--shadow-float);
+}
+
+.ask-panel[hidden] {
+  display: none;
+}
+
+.ask-panel__thread {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+.ask__close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--c-text-muted);
+  font-size: var(--fs-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ask__close:hover {
+  background: var(--c-surface-muted);
+  color: var(--c-text);
+}
+
+.ask__close:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .ask-fab {
+    right: var(--s-4);
+    bottom: var(--s-4);
+  }
+
+  .ask-panel {
+    right: var(--s-4);
+    bottom: var(--s-4);
+    left: var(--s-4);
+    width: auto;
+    max-height: calc(100vh - var(--header-h) - 2 * var(--s-4));
+  }
+}
+/* ---------- Live meeting ---------- */
+.meeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Own scrolling is per tab panel, so the transcript can follow its newest line. */
+  overflow: hidden !important;
+}
+
+.meeting__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: 1000px;
+  min-height: 0;
+  flex: 1;
+  padding: var(--s-6) var(--s-6) 0;
+}
+
+.meeting__title {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.meeting__meta {
+  margin: calc(var(--s-3) * -1) 0 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.meeting__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.meeting__toolbar .btn {
+  min-height: 40px;
+  padding: 0 var(--s-4);
+}
+
+.meeting__spacer {
+  flex: 1;
+}
+
+.meeting__clock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.meeting__clock .clock__track {
+  margin: 0;
+}
+
+.meeting__clock-note {
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-5);
+  flex: none;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 46px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--c-text);
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--c-primary);
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.tab__count {
+  color: var(--c-text-muted);
+  font-weight: 400;
+  font-size: var(--fs-sm);
+}
+
+/* "Needs your choice" count: a labelled warning, empty when there is nothing to settle. */
+.tab__alert {
+  padding: 1px 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.tab__alert:empty,
+.tab__count:empty {
+  display: none;
+}
+
+.tabpanel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--s-4) 0 var(--s-5);
+}
+
+.tabpanel .scroll-panel {
+  max-height: none;
+  overflow: visible;
+}
+
+.tabpanel--transcript {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tabpanel--transcript #transcript-scroll {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.tabpanel__section + .tabpanel__section {
+  margin-top: var(--s-5);
+}
+
+.tabpanel__title {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+/* Transcript sentences as soft bubbles */
+.segment {
+  margin-bottom: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface-muted);
+}
+
+.segment--partial {
+  background: none;
+  border: 1px dashed var(--c-border-strong);
+}
+
+/* The sentence being spoken has a box only while it has words. */
+.segment--partial:has(.segment__text:empty) {
+  display: none;
+}
+
+/* ---------- Bottom bar ---------- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-5);
+  min-height: var(--statusbar-h);
+  padding: 0 var(--s-5);
+  border-top: 1px solid var(--c-border);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.statusbar .listening {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.statusbar .live-badge {
+  padding: 4px 12px;
+}
+
+.statusbar .ask-fab {
+  position: static;
+  margin-left: auto;
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-md);
+  box-shadow: none;
+}
+
+.ask-panel {
+  right: var(--s-5);
+  bottom: calc(var(--statusbar-h) + var(--s-3));
+  max-height: calc(100vh - var(--topbar-h) - var(--statusbar-h) - 2 * var(--s-4));
+}
+
+@media (max-width: 1023px) {
+  .meeting__inner {
+    padding: var(--s-5) var(--s-4) 0;
+  }
+}

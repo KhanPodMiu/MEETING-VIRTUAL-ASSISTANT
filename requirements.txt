@@ -1,0 +1,14 @@
+# Backend dependencies (Python 3.13+). Install with: pip install -r requirements.txt
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+sqlalchemy
+psycopg[binary]
+python-dotenv
+requests>=2.28.1,<3.0.0
+websockets
+jsonschema>=4,<5
+markitdown[pdf,docx]
+sounddevice>=0.5.6
+numpy

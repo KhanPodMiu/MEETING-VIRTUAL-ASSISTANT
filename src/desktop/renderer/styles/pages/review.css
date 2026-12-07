@@ -1,0 +1,102 @@
+/* ---------- Sau họp (after_meeting.html) ---------- */
+.after-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.after-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  gap: var(--s-5);
+  padding: var(--s-5) var(--s-6);
+  align-items: start;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.after-side {
+  display: grid;
+  gap: var(--s-5);
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .after-layout {
+    grid-template-columns: 1fr;
+    padding: var(--s-4);
+  }
+}
+
+.after-error {
+  margin: var(--s-3) var(--s-6) 0;
+}
+
+.after-minutes {
+  margin-top: var(--s-2);
+}
+
+.after-minutes h1 {
+  font-size: 1.75rem;
+}
+
+.after-minutes h2 {
+  font-size: var(--fs-lg);
+}
+
+.during-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+/* Native arrow hugs the border; draw our own with breathing room. */
+.select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2356636e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+/* ---------- Review page: editing the minutes, choosing a workspace ---------- */
+.minutes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.minutes-head .eyebrow {
+  margin: 0;
+}
+
+.minutes-editor__text {
+  display: block;
+  width: 100%;
+  min-height: 55vh;
+  padding: var(--s-4);
+  font: var(--fs-sm) / 1.6 var(--font-mono);
+  resize: vertical;
+}
+
+.after-workspace {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.after-workspace__label {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.after-workspace .select {
+  min-width: 180px;
+  max-width: 260px;
+}

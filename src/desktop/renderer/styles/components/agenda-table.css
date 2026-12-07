@@ -1,0 +1,180 @@
+/* ---------- Agenda ---------- */
+.planned {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.planned strong {
+  color: var(--c-text);
+}
+
+.planned--over strong {
+  color: var(--c-error-text);
+}
+
+.progress {
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-surface-muted);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  background: var(--c-primary);
+  border-radius: inherit;
+  transition: width 0.2s;
+}
+
+.progress--over .progress__bar {
+  background: var(--c-error-text);
+}
+
+.muted {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.agenda-table-wrap {
+  /* Contains the absolutely positioned visually-hidden headers, which would otherwise widen the page. */
+  position: relative;
+  overflow-x: auto;
+  margin-top: var(--s-3);
+}
+
+.agenda-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.agenda-table th {
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  padding: var(--s-3) var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+  white-space: nowrap;
+}
+
+.agenda-table td {
+  padding: var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+  vertical-align: middle;
+}
+
+.agenda-row[draggable="true"] {
+  cursor: grab;
+}
+
+.agenda-row__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px var(--s-2);
+  font-weight: 600;
+}
+
+.agenda-row__title .cell-input {
+  flex: 1 1 180px;
+}
+
+.cell-input {
+  width: 100%;
+  min-width: 140px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 6px;
+  background: transparent;
+  font-weight: 600;
+}
+
+.cell-input:hover {
+  border-color: var(--c-border);
+}
+
+.cell-input:focus {
+  border-color: var(--c-primary);
+  background: var(--c-surface);
+}
+
+.cell-input--time {
+  width: 56px;
+  min-width: 56px;
+  text-align: right;
+  font-weight: 400;
+}
+
+.time-cell {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--proposed {
+  background: var(--c-info-bg);
+}
+
+.badge--edited {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text);
+}
+
+.badge--new {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.reorder {
+  display: flex;
+  white-space: nowrap;
+}
+
+.reorder .icon-btn {
+  width: 26px;
+  height: 26px;
+  font-size: 0.85rem;
+}
+
+.empty {
+  text-align: center;
+  padding: var(--s-6) var(--s-4);
+  color: var(--c-text-muted);
+}
+
+.empty__title {
+  font-weight: 600;
+  color: var(--c-text);
+  margin: 0 0 var(--s-1);
+}
+
+.agenda-row__num {
+  flex: none;
+  font-weight: 600;
+}
+
+.agenda-row__title .cell-input {
+  min-width: 220px;
+}
+
+.agenda-row__title {
+  flex-wrap: nowrap;
+}
+
+/* Narrow screens scroll the table sideways instead of squeezing the title column. */
+.agenda-table {
+  min-width: 480px;
+}

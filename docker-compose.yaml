@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        APP_UID: "${APP_UID:-1000}"  # Linux: your `id -u`, see README
     image: documeet:local
     container_name: documeet-app
     ports:
